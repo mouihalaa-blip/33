@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Link - Valentine</title>
+    <style>
+        :root {
+            --primary-pink: #ff4d94;
+            --secondary-blue: #64b5f6;
+            --dark-bg: #0f0c29;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 25px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            margin-top: 20px;
+        }
+
+        /* Login Section */
+        #login-section { text-align: center; }
+        #passInput {
+            width: 80%;
+            padding: 12px;
+            border-radius: 15px;
+            border: none;
+            margin: 20px 0;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #ff00cc, #3333ff);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.3s;
+        }
+        .btn:active { transform: scale(0.95); }
+
+        /* Main Content */
+        #main-content { display: none; text-align: center; }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 25px 0;
+        }
+        .counter-box {
+            background: rgba(255,255,255,0.1);
+            padding: 15px 5px;
+            border-radius: 15px;
+        }
+        .number { display: block; font-size: 1.5rem; font-weight: bold; color: var(--secondary-blue); }
+        .label { font-size: 0.8rem; opacity: 0.7; }
+
+        .audio-player {
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .photo-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        .photo-card {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            color: #333;
+        }
+        .photo-card img {
+            width: 100%;
+            border-radius: 5px;
+        }
+        .photo-card p { margin: 10px 0 5px; font-weight: bold; }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-hearts" id="hearts"></div>
+
+    <div id="login-section" class="container">
+        <h1 style="color: var(--secondary-blue);">عيد الحب ❤️</h1>
+        <p>جاهزة يروحي؟ ✨</p>
+        <input type="password" id="passInput" placeholder="اكتبي الباسورد يقلبي">
+        <button class="btn" onclick="checkPass()">دوسي هنا لفتح قلبي ←</button>
+        <p style="font-size: 0.8rem; margin-top: 15px; opacity: 0.6;">لمسة بسيطة... وبعدها هتبدأ الحكاية</p>
+    </div>
+
+    <div id="main-content">
+        <div class="container">
+            <h2 style="color: var(--secondary-blue); margin-bottom: 5px;">بداية حكايتنا 😍🤍</h2>
+            
+            <div class="counter-grid">
+                <div class="counter-box"><span class="number" id="years">0</span><span class="label">سنين</span></div>
+                <div class="counter-box"><span class="number" id="months">0</span><span class="label">شهور</span></div>
+                <div class="counter-box"><span class="number" id="days">0</span><span class="label">أيام</span></div>
+                <div class="counter-box"><span class="number" id="hours">0</span><span class="label">ساعات</span></div>
+                <div class="counter-box"><span class="number" id="minutes">0</span><span class="label">دقائق</span></div>
+                <div class="counter-box"><span class="number" id="seconds">0</span><span class="label">ثواني</span></div>
+            </div>
+
+            <div class="audio-player">
+                <p style="margin: 0 0 10px;">أغنيتنا 🎵 <span style="color: var(--primary-pink);">بعشقك 🤩❤️</span></p>
+                <audio id="myAudio" controls style="width: 100%;">
+                    <source src="https://drive.google.com/file/d/1SjsO9oAq9RSmv4Waw7L4nll4DWFCABiH/view?usp=drive_link" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <p style="font-size: 1.2rem;">بحبك انتي وبس ❤️</p>
+        </div>
+
+        <div class="photo-gallery">
+            <div class="photo-card">
+                <img src="https://via.placeholder.com/300x400?text=Your+Photo+1" alt="love">
+                <p>I love you, Today, Tomorrow, and always.</p>
+            </div>
+            <div class="photo-card">
+                <img src="https://via.placeholder.com/300x400?text=Your+Photo+2" alt="love">
+                <p>معاك كل حاجة بتبقي أحلى ❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fin tbeddel l-password
+        function checkPass() {
+            const pass = document.getElementById('passInput').value;
+            if (pass === "0110") { // Beddel '22' b l-code dyalk
+                document.getElementById('login-section').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                document.getElementById('myAudio').play();
+                startCounter();
+            } else {
+                alert("الباسورد غلط! جربي تاني يا روحي ❤️");
+            }
+        }
+
+        // Fin tbeddel date d l-bidaya (Sana, Chhar-1, Youm)
+        // Ch-har f JavaScript kibda mn 0 (0=Janvier, 1=Fevrier...)
+        const startDate = new Date(2025, 9, 21, 14, 0, 0).getTime(); 
+
+        function startCounter() {
+            setInterval(function() {
+                const now = new Date().getTime();
+                const diff = now - startDate;
+
+                document.getElementById("years").innerText = Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
+                document.getElementById("months").innerText = Math.floor((diff % (1000 * 60 * 60 * 24 * 365.25)) / (1000 * 60 * 60 * 24 * 30.44));
+                document.getElementById("days").innerText = Math.floor((diff % (1000 * 60 * 60 * 24 * 30.44)) / (1000 * 60 * 60 * 24));
+                document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById("minutes").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById("seconds").innerText = Math.floor((diff % (1000 * 60)) / 1000);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
